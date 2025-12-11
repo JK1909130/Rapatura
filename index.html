@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Raptura</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<!-- ========================================================= -->
+<!-- MAIN SCREEN -->
+<!-- ========================================================= -->
+<div id="screen_mainMenu" class="screen">
+    <div class="top-bar">
+        <div class="stats-title">Stats</div>
+        <div class="top-right">
+            <div>Hour: <span id="ui_hour">0</span></div>
+            <div>Distance: <span id="ui_distance">0</span> m</div>
+        </div>
+    </div>
+
+    <div class="stats-panel">
+        <div>Health: <span id="ui_hp">0</span></div>
+        <div>Food: <span id="ui_food">0</span></div>
+        <div>Water: <span id="ui_water">0</span></div>
+        <div>Infection: <span id="ui_inf">0</span>%</div>
+        <div>Light ammo: <span id="ui_lightAmmo">0</span></div>
+        <div>Heavy ammo: <span id="ui_heavyAmmo">0</span></div>
+        <div>Shells: <span id="ui_shellAmmo">0</span></div>
+    </div>
+
+    <div class="main-buttons">
+        <button id="btn_loot" class="big-btn">LOOT</button>
+        <button id="btn_rest" class="big-btn">REST</button>
+    </div>
+</div>
+
+<!-- ========================================================= -->
+<!-- LOCATION SELECTION -->
+<!-- ========================================================= -->
+<div id="screen_locationSelect" class="screen hidden">
+    <h2>Select a Location</h2>
+    <div id="ui_locationChoices" class="location-list"></div>
+    <button id="btn_locBack">Back</button>
+</div>
+
+<!-- ========================================================= -->
+<!-- LOCATION VIEW -->
+<!-- ========================================================= -->
+<div id="screen_location" class="screen hidden">
+    <h2>You arrived at <span id="ui_locName"></span></h2>
+    <p>Enemies present: <span id="ui_locEnemies">0</span></p>
+
+    <button id="btn_locCombat">Fight Enemies</button>
+    <button id="btn_locSearch">Search for Loot</button>
+    <button id="btn_locReturn">Return</button>
+</div>
+
+<!-- ========================================================= -->
+<!-- COMBAT -->
+<!-- ========================================================= -->
+<div id="screen_combat" class="screen hidden">
+    <h2>Combat</h2>
+    <p>Player HP: <span id="combat_playerHP">0</span></p>
+    <p>Enemy HP: <span id="combat_enemyHP">0</span></p>
+    <p>Turn: <span id="combat_turn"></span></p>
+
+    <h3>Attack</h3>
+    <button id="btn_attackMain">Main Hand</button>
+    <button id="btn_attackOff">Off Hand</button>
+    <button id="btn_attackMelee">Melee</button>
+
+    <h3>Reload</h3>
+    <button id="btn_reloadMain">Reload Main</button>
+    <button id="btn_reloadOff">Reload Off</button>
+</div>
+
+<!-- ========================================================= -->
+<!-- COMBAT RESULT -->
+<!-- ========================================================= -->
+<div id="screen_combatResult" class="screen hidden">
+    <h2>Combat Result</h2>
+    <p id="combatResultText"></p>
+    <button id="btn_combatReturn">Continue</button>
+</div>
+
+<!-- ========================================================= -->
+<!-- LOOT RESULT -->
+<!-- ========================================================= -->
+<div id="screen_lootResult" class="screen hidden">
+    <h2>Search Results</h2>
+
+    <p id="lootResultText"></p>
+
+    <!-- NEW: Detailed item list -->
+    <div id="lootResultList" class="loot-list"></div>
+
+    <button id="btn_lootReturn">Continue</button>
+</div>
+
+
+<!-- ========================================================= -->
+<!-- REST / BAG SCREEN -->
+<!-- ========================================================= -->
+<div id="screen_rest" class="screen hidden">
+    <div class="rest-top">
+        <div class="rest-bars">
+            <div class="bar-row"><span>HP</span><div class="bar"><div id="bar_hp" class="bar-fill"></div></div></div>
+            <div class="bar-row"><span>Food</span><div class="bar"><div id="bar_food" class="bar-fill"></div></div></div>
+            <div class="bar-row"><span>Water</span><div class="bar"><div id="bar_water" class="bar-fill"></div></div></div>
+            <div class="bar-row"><span>Inf</span><div class="bar"><div id="bar_inf" class="bar-fill bar-inf"></div></div></div>
+        </div>
+
+        <div class="rest-center">
+            <h2>Rest & View</h2>
+            <button id="btn_restFinish" class="finish-btn">Finish</button>
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="rest-bottom">
+        <div class="rest-weapons">
+            <div id="rest_weapon1" class="weapon-box">
+                <div class="weapon-title">Weapon 1</div>
+                <div id="rest_w1_name" class="weapon-name">Empty</div>
+                <div id="rest_w1_chamber" class="weapon-line">Chamber: -</div>
+                <div id="rest_w1_mag" class="weapon-line">Mag: -</div>
+            </div>
+            <div id="rest_weapon2" class="weapon-box">
+                <div class="weapon-title">Weapon 2</div>
+                <div id="rest_w2_name" class="weapon-name">Empty</div>
+                <div id="rest_w2_chamber" class="weapon-line">Chamber: -</div>
+                <div id="rest_w2_mag" class="weapon-line">Mag: -</div>
+            </div>
+        </div>
+
+        <div class="rest-items">
+            <div class="item-block">
+                <button id="btn_eatFood">F</button>
+                <div class="item-label">Food</div>
+                <div id="count_food" class="item-count">0</div>
+            </div>
+            <div class="item-block">
+                <button id="btn_drinkWater">W</button>
+                <div class="item-label">Water</div>
+                <div id="count_water" class="item-count">0</div>
+            </div>
+            <div class="item-block">
+                <button id="btn_heal">H</button>
+                <div class="item-label">Heal</div>
+                <div id="count_heal" class="item-count">0</div>
+            </div>
+            <div class="item-block">
+                <button id="btn_cure">C</button>
+                <div class="item-label">Cure</div>
+                <div id="count_cure" class="item-count">0</div>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<!-- ========================================================= -->
+<!-- WEAPON LOAD SCREEN -->
+<!-- ========================================================= -->
+<div id="screen_weaponLoad" class="screen hidden">
+    <button id="btn_wl_back" class="back-btn">←</button>
+
+    <h2 id="wl_weaponName">Weapon</h2>
+
+    <div class="wl-info">
+        <div id="wl_chamber">Chamber: -</div>
+        <div id="wl_mag">Mag: -</div>
+        <div id="wl_loose">Loose ammo: -</div>
+    </div>
+
+    <hr>
+
+    <div id="wl_ammoButtons" class="wl-ammo-buttons">
+        <!-- L / H / S buttons injected here depending on weapon -->
+    </div>
+</div>
+<!-- ========================================================= -->
+<!-- WEAPON REPLACE POPUP -->
+<!-- ========================================================= -->
+<!-- <div id="screen_weaponReplace" class="screen hidden">
+    <h2>New Weapon Found</h2>
+    <p id="wr_newWeaponName">Weapon</p>
+
+    <p>Select a slot to replace:</p>
+
+    <button id="btn_wr_main">Replace Main Hand</button>
+    <button id="btn_wr_off">Replace Off Hand</button>
+
+    <button id="btn_wr_cancel">Cancel</button>
+</div> -->
+
+
+
+<!-- ========================================================= -->
+<!-- WEAPON REPLACEMENT POPUP -->
+<!-- ========================================================= -->
+<div id="screen_weaponReplace" class="screen hidden">
+
+    <h2>Choose a Slot to Replace</h2>
+
+    <div class="wr_section">
+        <h3>New Weapon</h3>
+        <div>Name: <span id="wr_new_name"></span></div>
+        <div>Damage: <span id="wr_new_dmg"></span></div>
+    </div>
+
+    <hr>
+
+    <div class="wr_section">
+        <h3>Main Hand</h3>
+        <div>Name: <span id="wr_main_name"></span></div>
+        <div>Damage: <span id="wr_main_dmg"></span></div>
+        <button id="btn_wr_main">Replace Main</button>
+    </div>
+
+    <div class="wr_section">
+        <h3>Off Hand</h3>
+        <div>Name: <span id="wr_off_name"></span></div>
+        <div>Damage: <span id="wr_off_dmg"></span></div>
+        <button id="btn_wr_off">Replace Off</button>
+    </div>
+    <div><button id="btn_wr_cancel">Cancel</button></div>
+</div> 
+
+<!-- Existing game over screen goes here -->
+<!-- ========================================================= -->
+<!-- GAME OVER -->
+<!-- ========================================================= -->
+<div id="screen_gameOver" class="screen hidden">
+    <h1>Game Over</h1>
+    <p id="ui_gameOverText"></p>
+    <button id="btn_restart">Restart Game</button>
+</div>
+
+<script src="game.js"></script>
+<script src="GameState.js"></script>
+<script src="index.js"></script>
+</body>
+</html>

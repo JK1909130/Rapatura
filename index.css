@@ -1,0 +1,298 @@
+/* ============================================================
+   GLOBAL BACKGROUND IMAGE (blurred)
+   ============================================================ */
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("assets/background.jpg");
+    background-size: cover;
+    background-position: center;
+    filter: blur(10px) brightness(0.5);
+    z-index: -1; /* keep it behind everything */
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #111;
+    color: #eee;
+    font-family: Arial, sans-serif;
+}
+/* LOOT button = dark purple */
+#btn_loot {
+    background-color: #4b0082;      /* dark purple */
+    border: 2px solid #3a0065;
+    color: white;
+}
+
+#btn_loot:hover {
+    background-color: #4b0082;      /* brighter purple on hover */
+}
+
+/* REST button = olive green */
+#btn_rest {
+    background-color: #556b2f;      /* olive green */
+    border: 2px solid #445524;
+    color: white;
+}
+
+#btn_rest:hover {
+    background-color: #556b2f;      /* lighter olive on hover */
+}
+
+.screen {
+    padding: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* MAIN SCREEN */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+}
+
+.stats-title {
+    font-size: 30x;
+    font-weight: bold;
+}
+
+.top-right {
+    font-size: 30px;                 /* more visible */
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 0 6px rgba(0,0,0,0.7);
+}
+
+.stats-panel {
+    font-size: 20px;                 /* increased from default */
+    line-height: 1.6;
+    font-weight: 600;
+    color: #ffffff;
+    text-shadow: 0 0 6px rgba(0,0,0,0.7);
+}
+
+.stats-panel div {
+    margin: 3px 0;
+}
+
+.main-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 60px;
+}
+
+.big-btn {
+    width: 200px;
+    height: 100px;
+    font-size: 30px;
+    border-radius: 10px;
+    border: 2px solid #888;
+    background: #222;
+    cursor: pointer;
+    transition: 0.1s;
+}
+
+.big-btn:hover {
+    background: #333;
+}
+
+/* LOCATION LIST */
+.location-list button {
+    display: block;
+    width: 260px;
+    margin: 8px 0;
+}
+
+/* REST SCREEN */
+.rest-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.rest-bars {
+    width: 220px;
+}
+
+.bar-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.bar-row span {
+    width: 40px;
+}
+
+.bar {
+    flex: 1;
+    height: 10px;
+    background: #333;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    width: 0%;
+    background: #4caf50;
+}
+
+.bar-inf {
+    background: #c0392b;
+}
+
+.rest-center {
+    text-align: center;
+    flex: 1;
+}
+
+.finish-btn {
+    padding: 10px 30px;
+    border-radius: 8px;
+    border: 2px solid #b33;
+    background: #800;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.rest-bottom {
+    display: flex;
+    margin-top: 10px;
+    gap: 20px;
+}
+
+.rest-weapons {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.weapon-box {
+    border: 2px solid #666;
+    border-radius: 8px;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.weapon-box:hover {
+    background: #222;
+}
+
+.weapon-title {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.weapon-name {
+    font-size: 18px;
+    margin-top: 4px;
+}
+
+.weapon-line {
+    font-size: 13px;
+    margin-top: 2px;
+}
+
+.rest-items {
+    width: 220px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.item-block {
+    border: 2px solid #666;
+    border-radius: 8px;
+    padding: 8px;
+    text-align: center;
+}
+
+.item-block button {
+    width: 60px;
+    height: 40px;
+    font-size: 20px;
+    margin-bottom: 4px;
+    cursor: pointer;
+}
+
+.item-label {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.item-count {
+    font-size: 14px;
+    margin-top: 2px;
+}
+
+.back-btn {
+    margin-top: 15px;
+}
+
+/* WEAPON LOAD SCREEN */
+.wl-info {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.wl-info div {
+    margin: 4px 0;
+}
+
+.wl-ammo-buttons {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.wl-ammo-buttons .ammo-block {
+    border: 2px solid #666;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+}
+
+.wl-ammo-buttons button {
+    width: 60px;
+    height: 40px;
+    font-size: 20px;
+    margin-bottom: 4px;
+}
+
+.wl-ammo-buttons .ammo-count {
+    font-size: 14px;
+    margin-top: 2px;
+}
+/* ========================================================= */
+/* BUTTON LIGHT-UP EFFECT */
+/* ========================================================= */
+
+button.hover-glow {
+    box-shadow: 0 0 15px rgba(255, 255, 180, 0.8);
+    border-color: #fff;
+    background-color: #444 !important;
+    transition: 0.1s ease;
+}
+.loot-list {
+    margin-top: 10px;
+    margin-bottom: 20px;
+    font-size: 18px;
+    line-height: 1.4em;
+}
+
